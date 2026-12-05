@@ -1,6 +1,8 @@
 package antigers.melancholic_beds;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.PhantomRenderer;
 import net.minecraft.core.Registry;
@@ -36,6 +38,6 @@ public class Phantoms {
 	);
 
 	public static void register() {
-		EntityRenderers.register(PHANTOM_ENTITY_TYPE, PhantomRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, PHANTOM_ENTITY_TYPE, PhantomRenderer::new);
 	}
 }

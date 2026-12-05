@@ -5,8 +5,9 @@ import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
+import org.jspecify.annotations.Nullable;
 
 public class Recipes {
 	public record WoolRecipeConfigCondition() implements ResourceCondition {
@@ -15,7 +16,7 @@ public class Recipes {
 		public static final ResourceConditionType<WoolRecipeConfigCondition> TYPE = ResourceConditionType.create(ID, CODEC);
 
 		@Override
-		public boolean test(RegistryOps.RegistryInfoLookup registryInfo) {
+		public boolean test(HolderGetter.@Nullable Provider registryInfo) {
 			return !MelancholicConfig.disableWoolCrafting();
 		}
 
